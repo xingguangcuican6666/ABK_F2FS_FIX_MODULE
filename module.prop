@@ -1,0 +1,6 @@
+id=abk_f2fs_storage_rollback_suite
+name=ABK F2FS / Storage Rollback Suite
+version=0.4.0
+versionCode=400
+priority=50
+description=Version-gated UFS, block and F2FS rollback with optional dm/core + fscrypt

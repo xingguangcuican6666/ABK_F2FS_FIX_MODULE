@@ -49,190 +49,26 @@ abk_storage_rollback_kernel_branch() {
   printf '%s\n' "$ABK_STORAGE_ROLLBACK_RESOLVED_KERNEL_BRANCH"
 }
 
-abk_storage_rollback_resolve_target_tag_from_os_patch_level_5_15() {
-  case "${ABK_BUILD_OS_PATCH_LEVEL:-}" in
-    2024-09) printf '%s\n' 'android13-5.15-2024-09_r8' ;;
-    2024-11) printf '%s\n' 'android13-5.15-2024-11_r14' ;;
-    2025-01) printf '%s\n' 'android13-5.15-2025-01_r7' ;;
-    2025-03) printf '%s\n' 'android13-5.15-2025-03_r13' ;;
-    2025-05) printf '%s\n' 'android13-5.15-2025-05_r15' ;;
-    2025-07) printf '%s\n' 'android13-5.15-2025-07_r7' ;;
-    2025-09) printf '%s\n' 'android13-5.15-2025-09_r12' ;;
-    2025-12) printf '%s\n' 'android13-5.15-2025-12_r9' ;;
-    2026-03) printf '%s\n' 'android13-5.15-2026-03_r12' ;;
-    *) return 1 ;;
-  esac
-}
-
-abk_storage_rollback_resolve_target_tag_from_os_patch_level_6_1() {
-  case "${ABK_BUILD_OS_PATCH_LEVEL:-}" in
-    2024-09) printf '%s\n' 'android14-6.1-2024-09_r14' ;;
-    2024-10) printf '%s\n' 'android14-6.1-2024-10_r26' ;;
-    2024-11) printf '%s\n' 'android14-6.1-2024-11_r14' ;;
-    2024-12) printf '%s\n' 'android14-6.1-2024-12_r17' ;;
-    2025-01) printf '%s\n' 'android14-6.1-2025-01_r29' ;;
-    2025-02) printf '%s\n' 'android14-6.1-2025-02_r20' ;;
-    2025-03) printf '%s\n' 'android14-6.1-2025-03_r15' ;;
-    2025-04) printf '%s\n' 'android14-6.1-2025-04_r16' ;;
-    2025-05) printf '%s\n' 'android14-6.1-2025-05_r13' ;;
-    2025-06) printf '%s\n' 'android14-6.1-2025-06_r17' ;;
-    2025-07) printf '%s\n' 'android14-6.1-2025-07_r12' ;;
-    2025-08) printf '%s\n' 'android14-6.1-2025-08_r11' ;;
-    2025-09) printf '%s\n' 'android14-6.1-2025-09_r32' ;;
-    2025-12) printf '%s\n' 'android14-6.1-2025-12_r22' ;;
-    2026-03) printf '%s\n' 'android14-6.1-2026-03_r15' ;;
-    *) return 1 ;;
-  esac
-}
-
-abk_storage_rollback_resolve_target_tag_from_os_patch_level() {
-  local kernel_branch
-
-  kernel_branch="$(abk_storage_rollback_kernel_branch)" || return 1
-  case "$kernel_branch" in
-    android13-5.15) abk_storage_rollback_resolve_target_tag_from_os_patch_level_5_15 ;;
-    android14-6.1) abk_storage_rollback_resolve_target_tag_from_os_patch_level_6_1 ;;
-    *) return 1 ;;
-  esac
-}
-
-abk_storage_rollback_resolve_target_tag_from_sublevel_5_15() {
-  case "$1" in
-    153) printf '%s\n' 'android13-5.15-2024-09_r8' ;;
-    167) printf '%s\n' 'android13-5.15-2024-11_r14' ;;
-    170) printf '%s\n' 'android13-5.15-2025-01_r7' ;;
-    178) printf '%s\n' 'android13-5.15-2025-03_r13' ;;
-    180) printf '%s\n' 'android13-5.15-2025-05_r15' ;;
-    185) printf '%s\n' 'android13-5.15-2025-07_r7' ;;
-    189) printf '%s\n' 'android13-5.15-2025-09_r12' ;;
-    194) printf '%s\n' 'android13-5.15-2025-12_r9' ;;
-    197) printf '%s\n' 'android13-5.15-2026-03_r12' ;;
-    *) return 1 ;;
-  esac
-}
-
-abk_storage_rollback_resolve_target_tag_from_sublevel_6_1() {
-  case "$1" in
-    9[3-8]) printf '%s\n' 'android14-6.1-2024-09_r14' ;;
-    99|10[0-9]|11[01]) printf '%s\n' 'android14-6.1-2024-10_r26' ;;
-    11[2-4]) printf '%s\n' 'android14-6.1-2024-11_r14' ;;
-    11[5-7]) printf '%s\n' 'android14-6.1-2024-12_r17' ;;
-    11[89]|12[0-3]) printf '%s\n' 'android14-6.1-2025-01_r29' ;;
-    12[4-7]) printf '%s\n' 'android14-6.1-2025-02_r20' ;;
-    128) printf '%s\n' 'android14-6.1-2025-03_r15' ;;
-    12[9]|13[0-3]) printf '%s\n' 'android14-6.1-2025-04_r16' ;;
-    13[4-7]) printf '%s\n' 'android14-6.1-2025-05_r13' ;;
-    13[89]|140) printf '%s\n' 'android14-6.1-2025-06_r17' ;;
-    14[1-4]) printf '%s\n' 'android14-6.1-2025-07_r12' ;;
-    14[5-6]) printf '%s\n' 'android14-6.1-2025-09_r32' ;;
-    15[7-9]|160|161) printf '%s\n' 'android14-6.1-2025-12_r22' ;;
-    162) printf '%s\n' 'android14-6.1-2026-03_r15' ;;
-    *) return 1 ;;
-  esac
-}
-
-abk_storage_rollback_resolve_target_tag_from_sublevel() {
-  local sublevel="${1:-}"
-  local kernel_branch
-
-  kernel_branch="$(abk_storage_rollback_kernel_branch)" || return 1
-  case "$kernel_branch" in
-    android13-5.15) abk_storage_rollback_resolve_target_tag_from_sublevel_5_15 "$sublevel" ;;
-    android14-6.1) abk_storage_rollback_resolve_target_tag_from_sublevel_6_1 "$sublevel" ;;
-    *) return 1 ;;
-  esac
-}
-
 abk_storage_rollback_resolve_target_tag() {
-  local tag sublevel
-
-  if [ -n "$ABK_STORAGE_ROLLBACK_RESOLVED_TARGET_TAG" ]; then
-    printf '%s\n' "$ABK_STORAGE_ROLLBACK_RESOLVED_TARGET_TAG"
-    return 0
+  local line sublevel month
+  line="$(abk_storage_rollback_kernel_branch)" || abk_die "unsupported kernel branch"
+  sublevel="$(abk_kernel_sublevel)"
+  month="${ABK_BUILD_OS_PATCH_LEVEL:-${ABK_INPUT_OS_PATCH_LEVEL:-}}"
+  if [ -n "${ABK_BUILD_SUB_LEVEL:-}" ] && [ "$ABK_BUILD_SUB_LEVEL" != "$sublevel" ]; then
+    abk_die "kernel SUBLEVEL mismatch: $ABK_BUILD_SUB_LEVEL vs $sublevel"
   fi
-
-  if tag="$(abk_storage_rollback_resolve_target_tag_from_os_patch_level 2>/dev/null)"; then
-    ABK_STORAGE_ROLLBACK_RESOLVED_TARGET_TAG="$tag"
-    printf '%s\n' "$ABK_STORAGE_ROLLBACK_RESOLVED_TARGET_TAG"
-    return 0
-  fi
-
-  sublevel="${ABK_BUILD_SUB_LEVEL:-$(abk_kernel_sublevel)}"
-  if tag="$(abk_storage_rollback_resolve_target_tag_from_sublevel "$sublevel" 2>/dev/null)"; then
-    ABK_STORAGE_ROLLBACK_RESOLVED_TARGET_TAG="$tag"
-    printf '%s\n' "$ABK_STORAGE_ROLLBACK_RESOLVED_TARGET_TAG"
-    return 0
-  fi
-
-  abk_die "unsupported storage rollback target for kernel=${ABK_STORAGE_ROLLBACK_RESOLVED_KERNEL_BRANCH:-unknown}: os_patch_level=${ABK_BUILD_OS_PATCH_LEVEL:-unknown}, sublevel=${sublevel:-unknown}"
-}
-
-abk_storage_rollback_patch_file() {
-  local patch_subdir="$1"
-  local target_tag patch_file
-
-  target_tag="$(abk_storage_rollback_resolve_target_tag)"
-  abk_log "resolved target tag: $target_tag" >&2
-  patch_file="$MODULE_DIR/patches/$patch_subdir/${target_tag}.patch"
-  abk_require_file "$patch_file"
-  printf '%s\n' "$patch_file"
-}
-
-abk_storage_rollback_patch_candidates() {
-  local patch_subdir="$1"
-  local target_tag kernel_branch patch_dir
-  local -a candidates=() ordered=()
-  local total index left right found
-
-  target_tag="$(abk_storage_rollback_resolve_target_tag)"
-  kernel_branch="$(abk_storage_rollback_kernel_branch)"
-  patch_dir="$MODULE_DIR/patches/$patch_subdir"
-
-  mapfile -t ordered < <(
-    find "$patch_dir" -maxdepth 1 -type f -name "${kernel_branch}-*.patch" -printf '%f\n' |
-      LC_ALL=C sort
-  )
-
-  total="${#ordered[@]}"
-  if [ "$total" -eq 0 ]; then
-    return 1
-  fi
-
-  found=-1
-  for index in "${!ordered[@]}"; do
-    if [ "${ordered[$index]}" = "${target_tag}.patch" ]; then
-      found="$index"
-      break
-    fi
-  done
-
-  if [ "$found" -lt 0 ]; then
-    for index in "${!ordered[@]}"; do
-      if [[ "${ordered[$index]}" > "${target_tag}.patch" ]]; then
-        found="$index"
-        break
-      fi
-    done
-    if [ "$found" -lt 0 ]; then
-      found=$((total - 1))
-    fi
-  fi
-
-  left="$found"
-  right=$((found + 1))
-
-  while [ "$left" -ge 0 ] || [ "$right" -lt "$total" ]; do
-    if [ "$left" -ge 0 ]; then
-      candidates+=("$patch_dir/${ordered[$left]}")
-      left=$((left - 1))
-    fi
-    if [ "$right" -lt "$total" ]; then
-      candidates+=("$patch_dir/${ordered[$right]}")
-      right=$((right + 1))
-    fi
-  done
-
-  printf '%s\n' "${candidates[@]}"
+  python3 - "$MODULE_DIR/patchpack.json" "$line" "$sublevel" "$month" <<'PYTHON'
+import json
+import sys
+path, line, sublevel, month = sys.argv[1:]
+with open(path, encoding="utf-8") as f:
+    targets = json.load(f)["targets"].get(line, {})
+matches = [tag for tag, levels in targets.items()
+           if int(sublevel) in levels and (not month or tag.startswith(f"{line}-{month}_"))]
+if len(matches) != 1:
+    sys.exit(f"Unsupported or ambiguous target: {line}.{sublevel}, month={month or 'missing'}")
+print(matches[0])
+PYTHON
 }
 
 abk_storage_rollback_probe_patch_file() {
@@ -256,41 +92,10 @@ abk_storage_rollback_probe_patch_file() {
 abk_storage_rollback_select_patch() {
   local patch_subdir="$1"
   local target_dir="$2"
-  local target_tag patch_file result selected_file selected_name
-  local exact_file=""
-  local -a candidates=()
-
-  target_tag="$(abk_storage_rollback_resolve_target_tag)"
-  exact_file="$MODULE_DIR/patches/$patch_subdir/${target_tag}.patch"
-
-  if [ -f "$exact_file" ]; then
-    candidates+=("$exact_file")
-  fi
-
-  while IFS= read -r patch_file; do
-    [ -n "$patch_file" ] || continue
-    if [ "$patch_file" = "$exact_file" ]; then
-      continue
-    fi
-    candidates+=("$patch_file")
-  done < <(abk_storage_rollback_patch_candidates "$patch_subdir")
-
-  for patch_file in "${candidates[@]}"; do
-    result="$(abk_storage_rollback_probe_patch_file "$patch_file" "$target_dir" || true)"
-    if [ -z "$result" ]; then
-      continue
-    fi
-
-    selected_file="${result#*|}"
-    selected_name="$(basename "$selected_file" .patch)"
-    if [ "$selected_name" != "$target_tag" ]; then
-      abk_warn "target patch $target_tag did not match; fallback to $selected_name"
-    fi
-    printf '%s\n' "$result"
-    return 0
-  done
-
-  return 1
+  local patch_file
+  patch_file="$MODULE_DIR/patches/$patch_subdir/$ABK_STORAGE_ROLLBACK_RESOLVED_TARGET_TAG.patch"
+  abk_require_file "$patch_file"
+  abk_storage_rollback_probe_patch_file "$patch_file" "$target_dir"
 }
 
 abk_storage_rollback_apply_selected_patch() {
@@ -328,46 +133,6 @@ abk_storage_rollback_patch() {
 
   abk_storage_rollback_apply_selected_patch "$patch_subdir" "$common_dir" ||
     abk_die "rollback patch does not match current kernel tree: $(abk_storage_rollback_resolve_target_tag)"
-}
-
-abk_storage_rollback_optional_patch() {
-  local patch_subdir="$1"
-  local common_dir
-
-  common_dir="$(abk_storage_rollback_common_dir)"
-  abk_require_dir "$common_dir"
-
-  abk_storage_rollback_apply_selected_patch "$patch_subdir" "$common_dir"
-}
-
-abk_storage_rollback_f2fs_is_applied() {
-  local common_dir f2fs_header
-
-  common_dir="$(abk_storage_rollback_common_dir)"
-  f2fs_header="$common_dir/fs/f2fs/f2fs.h"
-
-  abk_require_file "$f2fs_header"
-
-  grep -qF "FI_INLINE_DOTS" "$f2fs_header" &&
-    ! grep -qF "FI_ATOMIC_DIRTIED" "$f2fs_header"
-}
-
-abk_storage_rollback_f2fs_patch() {
-  local common_dir
-
-  common_dir="$(abk_storage_rollback_common_dir)"
-  abk_require_dir "$common_dir"
-
-  if abk_storage_rollback_apply_selected_patch "storage_f2fs_rollback" "$common_dir"; then
-    return 0
-  fi
-
-  if abk_storage_rollback_f2fs_is_applied; then
-    abk_log "F2FS rollback already applied with compatibility fixups"
-    return 0
-  fi
-
-  abk_die "rollback patch does not match current kernel tree: $patch_file"
 }
 
 abk_storage_rollback_fix_is_dot_dotdot_conflict() {
@@ -506,13 +271,7 @@ abk_storage_rollback_apply_child() {
         *) abk_die "unsupported kernel branch for UFS rollback" ;;
       esac
       abk_require_dir "$ufs_dir"
-      if ! abk_storage_rollback_optional_patch "storage_ufs_rollback"; then
-        if [ "$(abk_storage_rollback_kernel_branch)" = "android13-5.15" ]; then
-          abk_log "no UFS rollback patch for $(abk_storage_rollback_resolve_target_tag); skipping"
-          return 0
-        fi
-        abk_die "rollback patch does not match current kernel tree: $(abk_storage_rollback_resolve_target_tag)"
-      fi
+      abk_storage_rollback_patch "storage_ufs_rollback"
       ;;
     storage_block_rollback)
       abk_log "apply child: $child_id"
@@ -527,7 +286,7 @@ abk_storage_rollback_apply_child() {
     storage_f2fs_rollback)
       abk_log "apply child: $child_id"
       abk_require_dir "$(abk_storage_rollback_common_dir)/fs/f2fs"
-      abk_storage_rollback_f2fs_patch
+      abk_storage_rollback_patch "storage_f2fs_rollback"
       abk_storage_rollback_fix_is_dot_dotdot_conflict
       ;;
     storage_common_fixups)
@@ -542,6 +301,8 @@ abk_storage_rollback_apply_child() {
 
 abk_storage_rollback_suite_apply_selected() {
   local child_id="${ABK_MODULE_CHILD_ID:-}"
+  ABK_STORAGE_ROLLBACK_RESOLVED_TARGET_TAG="$(abk_storage_rollback_resolve_target_tag)" || abk_die "unsupported storage target"
+  abk_log "target: $ABK_STORAGE_ROLLBACK_RESOLVED_TARGET_TAG"
 
   if [ -n "$child_id" ]; then
     abk_storage_rollback_apply_child "$child_id"

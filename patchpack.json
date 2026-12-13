@@ -1,0 +1,220 @@
+{
+  "format": 1,
+  "targets": {
+    "android13-5.15": {
+      "android13-5.15-2024-09_r8": [
+        153
+      ],
+      "android13-5.15-2024-11_r14": [
+        167
+      ],
+      "android13-5.15-2025-01_r7": [
+        170
+      ],
+      "android13-5.15-2025-03_r13": [
+        178
+      ],
+      "android13-5.15-2025-05_r15": [
+        180
+      ],
+      "android13-5.15-2025-07_r7": [
+        185
+      ],
+      "android13-5.15-2025-09_r12": [
+        189
+      ],
+      "android13-5.15-2025-12_r9": [
+        194
+      ],
+      "android13-5.15-2026-03_r12": [
+        197
+      ]
+    },
+    "android14-6.1": {
+      "android14-6.1-2024-09_r14": [
+        93,
+        94,
+        95,
+        96,
+        97,
+        98
+      ],
+      "android14-6.1-2024-10_r26": [
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111
+      ],
+      "android14-6.1-2024-11_r14": [
+        112,
+        113,
+        114
+      ],
+      "android14-6.1-2024-12_r17": [
+        115,
+        116,
+        117
+      ],
+      "android14-6.1-2025-01_r29": [
+        118,
+        119,
+        120,
+        121,
+        122,
+        123
+      ],
+      "android14-6.1-2025-02_r20": [
+        124,
+        125,
+        126,
+        127
+      ],
+      "android14-6.1-2025-03_r15": [
+        128
+      ],
+      "android14-6.1-2025-04_r16": [
+        129,
+        130,
+        131,
+        132,
+        133
+      ],
+      "android14-6.1-2025-05_r13": [
+        134,
+        135,
+        136,
+        137
+      ],
+      "android14-6.1-2025-06_r17": [
+        138,
+        139,
+        140
+      ],
+      "android14-6.1-2025-07_r12": [
+        141,
+        142,
+        143,
+        144
+      ],
+      "android14-6.1-2025-08_r11": [
+        145
+      ],
+      "android14-6.1-2025-09_r32": [
+        145,
+        146
+      ],
+      "android14-6.1-2025-12_r22": [
+        157,
+        158,
+        159,
+        160,
+        161
+      ],
+      "android14-6.1-2026-03_r15": [
+        162
+      ]
+    }
+  },
+  "steps": [
+    {
+      "child": "storage_ufs_rollback",
+      "op": "reverse",
+      "path": "common/.",
+      "source": "patches/storage_ufs_rollback/{tag}.patch",
+      "skip": [
+        "android13-5.15-2024-09_r8"
+      ]
+    },
+    {
+      "child": "storage_block_rollback",
+      "op": "reverse",
+      "path": "common/.",
+      "source": "patches/storage_block_rollback/{tag}.patch"
+    },
+    {
+      "child": "storage_dm_core_crypto_rollback",
+      "op": "reverse",
+      "path": "common/.",
+      "source": "patches/storage_dm_core_crypto_rollback/{tag}.patch",
+      "option": "ABK_MODULE_STORAGE_DM_CRYPTO"
+    },
+    {
+      "child": "storage_f2fs_rollback",
+      "op": "reverse",
+      "path": "common/.",
+      "source": "patches/storage_f2fs_rollback/{tag}.patch"
+    },
+    {
+      "child": "storage_f2fs_rollback",
+      "op": "replace",
+      "path": "common/fs/f2fs/f2fs.h",
+      "old": "static inline bool is_dot_dotdot(const u8 *name, size_t len)\n{\n\tif (len == 1 && name[0] == '.')\n\t\treturn true;\n\n\tif (len == 2 && name[0] == '.' && name[1] == '.')\n\t\treturn true;\n\n\treturn false;\n}\n\n",
+      "new": "",
+      "optional": true,
+      "when": {
+        "file": "include/linux/fs.h",
+        "contains": "static inline bool is_dot_dotdot(const char *name, size_t len)"
+      }
+    },
+    {
+      "child": "storage_common_fixups",
+      "op": "drop_continuation",
+      "path": "common/include/trace/events/f2fs.h",
+      "after": "CP_RECOVER_DIR",
+      "contains": "CP_XATTR_DIR",
+      "unless": {
+        "file": "fs/f2fs/f2fs.h",
+        "contains": "CP_XATTR_DIR"
+      }
+    },
+    {
+      "child": "storage_common_fixups",
+      "op": "replace",
+      "path": "common/fs/f2fs/super.c",
+      "old": "PAGE_SIZE(%lu) != %d\\n",
+      "new": "PAGE_SIZE(%lu) != %lu\\n",
+      "optional": true
+    },
+    {
+      "child": "storage_common_fixups",
+      "op": "replace",
+      "path": "common/fs/f2fs/super.c",
+      "old": "PAGE_SIZE, F2FS_BLKSIZE);",
+      "new": "PAGE_SIZE, (unsigned long)F2FS_BLKSIZE);",
+      "optional": true
+    },
+    {
+      "child": "storage_common_fixups",
+      "op": "replace",
+      "path": "common/fs/f2fs/data.c",
+      "old": "fallocate(%u * N)",
+      "new": "fallocate(%lu * N)",
+      "optional": true
+    },
+    {
+      "child": "storage_common_fixups",
+      "op": "replace",
+      "path": "common/fs/f2fs/data.c",
+      "old": "not_aligned, blks_per_sec * F2FS_BLKSIZE);",
+      "new": "not_aligned, (unsigned long)(blks_per_sec * F2FS_BLKSIZE));",
+      "optional": true
+    },
+    {
+      "child": "storage_common_fixups",
+      "op": "replace",
+      "path": "common/fs/f2fs/node.c",
+      "old": "end = min(end, NIDS_PER_BLOCK);",
+      "new": "end = min(end, (int)NIDS_PER_BLOCK);",
+      "optional": true
+    }
+  ]
+}

@@ -22,23 +22,21 @@ Supported target window:
 - ...
 - `android14-6.1-2026-03_r15` (`SUBLEVEL=162`)
 
-At runtime the module resolves the target monthly tag from:
+## NyaSU SDK
 
-1. `ABK_BUILD_OS_PATCH_LEVEL`, if available
-2. `ABK_BUILD_SUB_LEVEL`
-3. `common/Makefile` `SUBLEVEL`, as a fallback
+在 ABK 的 `test/nyasu-custom-build` 选择 NyaSU，并将本仓库 URL 填入补丁模块列表。
+SDK 按 `patchpack.json` 中的明确映射核对 Android 分支、内核 Makefile 和补丁月份。
+上述起止版本之间存在空档，只有列入映射的版本受支持。6.1.145 必须指定
+2025-08 或 2025-09。未列入、月份不匹配或无法唯一定位时在应用补丁前失败。
+只反向应用对应月份的补丁，绝不尝试相邻月份。
 
-It then selects the matching pre-generated rollback patch set stored in this
-repository and applies it with `git apply --reverse`. If the exact monthly
-patch no longer matches but a nearby stored patch for the same kernel branch
-does, the module will fall back to the nearest applicable patch automatically.
+The SDK reads the source Makefile and ABK_INPUT_OS_PATCH_LEVEL. Only the
+listed targets in patchpack.json are supported. An ambiguous or unsupported
+target fails before patching. The legacy setup.sh uses the same target list.
+The empty UFS delta for android13-5.15-2024-09_r8 is intentionally skipped.
 
-Some 5.15 monthly targets intentionally carry empty patch files for a child
-module when that child has no delta at that month; these are treated as no-op
-patches.
-
-The module is intended for `after_patch` only. If `ABK_MODULE_CHILD_ID` is not
-set, all children are applied in this order:
+Legacy setup.sh runs at `after_patch`. The SDK runs the set in one worktree. If `ABK_MODULE_CHILD_ID` is not
+set, the default children are applied in this order:
 
 1. `storage_ufs_rollback`
 2. `storage_block_rollback`
@@ -50,7 +48,9 @@ Optional child kept out of default apply-all:
 - `storage_dm_core_crypto_rollback`
   This preserves the low-risk dm core + fs/crypto/fname rollback experiment without changing the suite's default behavior.
 
-## Integration
+For the SDK, set `ABK_MODULE_STORAGE_DM_CRYPTO=1` to include the optional dm/core + fscrypt rollback.
+
+## Legacy integration
 
 ```bash
 export USE_CUSTOM_EXTERNAL_MODULES="true"
