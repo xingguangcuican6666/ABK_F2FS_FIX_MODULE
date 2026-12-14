@@ -4,3 +4,6 @@ version=0.4.0
 versionCode=400
 priority=50
 description=Version-gated UFS, block and F2FS rollback with optional dm/core + fscrypt
+abkSchema=1
+abkType=fix
+abkKernels=5.15,6.1

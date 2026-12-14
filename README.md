@@ -24,7 +24,7 @@ Supported target window:
 
 ## NyaSU SDK
 
-在 ABK 的 `test/nyasu-custom-build` 选择 NyaSU，并将本仓库 URL 填入补丁模块列表。
+在 ABK 的 `codex/abk-ui-build-flow` 分支将本仓库 URL 填入构建模块列表。可选择任意 Root 方案（包括 None）。具体月份和子版本必须匹配 patchpack.json 的 targets。
 SDK 按 `patchpack.json` 中的明确映射核对 Android 分支、内核 Makefile 和补丁月份。
 上述起止版本之间存在空档，只有列入映射的版本受支持。6.1.145 必须指定
 2025-08 或 2025-09。未列入、月份不匹配或无法唯一定位时在应用补丁前失败。
